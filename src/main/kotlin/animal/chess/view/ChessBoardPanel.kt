@@ -20,15 +20,14 @@ class ChessBoardPanel() : JPanel() {
 
     init {
         layout = GridLayout(ROW, COL)
-//        minimumSize = MIN_SIZE
         background = Color.WHITE
 
         drawBoardSquares()
     }
 
-//    override fun getPreferredSize(): Dimension {
-//        return MIN_SIZE
-//    }
+    override fun getPreferredSize(): Dimension {
+        return MIN_SIZE
+    }
 
     override fun paintComponent(g: Graphics) {
         g.drawImage(bg, 0, 0, width, height, null)

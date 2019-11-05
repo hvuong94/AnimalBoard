@@ -1,6 +1,5 @@
 package animal.chess
 
-import animal.chess.view.GUI
 import animal.chess.view.MainMenu
 import javax.swing.SwingUtilities
 import javax.swing.JFrame

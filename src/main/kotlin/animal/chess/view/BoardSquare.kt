@@ -1,7 +1,6 @@
 package animal.chess.view
 
 import java.awt.Color
-import java.awt.Dimension
 import java.awt.Graphics
 import javax.swing.JButton
 import javax.swing.BorderFactory
@@ -15,14 +14,14 @@ class BoardSquare : JButton() {
     private var img: BufferedImage? = null
 
     init {
-//        border = BorderFactory.createLineBorder(Color.black, 1)
+        border = BorderFactory.createLineBorder(Color.black, 1)
         img = ImageIO.read(File("images/dog.png"))
     }
 
     override fun paintComponent(g: Graphics) {
 //        g.drawImage(img, 5, 5, width - 5, height - 5, null)
         if (visible) {
-//            g.drawImage(img, 5, 5, width - 5, height - 5, null)
+            g.drawImage(img, 5, 5, width - 5, height - 5, null)
         }
 
         if (isSelected) {
