@@ -1,13 +1,11 @@
 package animal.chess.view
 
-import java.awt.Color
+import java.awt.*
 import javax.swing.JPanel
 import java.awt.image.BufferedImage
-import java.awt.Dimension
-import java.awt.Graphics
-import java.awt.GridLayout
+import javax.swing.JLabel
 
-class Board : JPanel() {
+class ChessBoardPanel() : JPanel() {
     private val MIN_HEIGHT = 636
     private val MIN_WIDTH = 500
     private val MIN_SIZE = Dimension(
@@ -22,18 +20,17 @@ class Board : JPanel() {
 
     init {
         layout = GridLayout(ROW, COL)
-        minimumSize = MIN_SIZE
+//        minimumSize = MIN_SIZE
         background = Color.WHITE
 
         drawBoardSquares()
     }
 
-    override fun getPreferredSize(): Dimension {
-        return MIN_SIZE
-    }
+//    override fun getPreferredSize(): Dimension {
+//        return MIN_SIZE
+//    }
 
     override fun paintComponent(g: Graphics) {
-        super.paintComponent(g)
         g.drawImage(bg, 0, 0, width, height, null)
         for (j in 0 until boardSquares[0].size) {
             for (i in 0 until boardSquares.size) {

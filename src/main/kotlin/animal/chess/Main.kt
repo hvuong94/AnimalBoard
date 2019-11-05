@@ -1,10 +1,9 @@
 package animal.chess
 
+import animal.chess.view.GUI
 import animal.chess.view.MainMenu
 import javax.swing.SwingUtilities
 import javax.swing.JFrame
-
-
 
 class Main : Runnable {
     override fun run() {
@@ -13,7 +12,7 @@ class Main : Runnable {
 
         // set up location and size
         frame.setLocation(300, 100)
-        frame.isResizable = false
+        frame.isResizable = true
 
         // add GUI
         val mainMenu = MainMenu()
