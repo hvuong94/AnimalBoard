@@ -6,18 +6,11 @@ import java.awt.Graphics
 import javax.swing.JButton
 import javax.swing.BorderFactory
 import java.awt.image.BufferedImage
-import java.io.File
-import javax.imageio.ImageIO
 
 class BoardSquare : JButton() {
 
     private var shown: Boolean = false
     private var img: BufferedImage? = null
-
-    init {
-        border = BorderFactory.createLineBorder(Color.black, 1)
-        img = ImageIO.read(File("images/elephant_1.png"))
-    }
 
     override fun paintComponent(g: Graphics) {
         if (shown) {
@@ -26,7 +19,7 @@ class BoardSquare : JButton() {
 
         if (isSelected) {
             isBorderPainted = true
-            border = BorderFactory.createLineBorder(Color.blue, 5)
+            border = BorderFactory.createLineBorder(Color.black, 5)
             paintBorder(g)
         }
     }

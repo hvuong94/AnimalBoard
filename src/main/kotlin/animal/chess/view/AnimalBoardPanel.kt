@@ -1,25 +1,30 @@
 package animal.chess.view
 
+import animal.chess.model.AnimalBoard
 import java.awt.*
 import javax.swing.JPanel
 import java.awt.image.BufferedImage
+import java.io.File
+import javax.imageio.ImageIO
 import javax.swing.JLabel
 
-class ChessBoardPanel() : JPanel() {
-    private val MIN_HEIGHT = 636
-    private val MIN_WIDTH = 500
+class AnimalBoardPanel : JPanel() {
+    private val MIN_HEIGHT = 648
+    private val MIN_WIDTH = 504
     private val MIN_SIZE = Dimension(
         MIN_WIDTH,
         MIN_HEIGHT
     )
-    private val bg: BufferedImage? = null
+    private var bg: BufferedImage? = null
     private val COL = 7
     private val ROW = 9
 
     private val boardSquares = Array<Array<BoardSquare?>>(COL) { arrayOfNulls<BoardSquare>(ROW) }
+    private val board = AnimalBoard()
 
     init {
         layout = GridLayout(ROW, COL)
+        bg = ImageIO.read(File("images/board.png"))
 
         drawBoardSquares()
     }
@@ -36,7 +41,7 @@ class ChessBoardPanel() : JPanel() {
                 boardSquares[i][j]?.repaint()
             }
         }
-//        drawPieces()
+        drawPieces()
     }
 
     private fun drawBoardSquares() {
@@ -48,14 +53,15 @@ class ChessBoardPanel() : JPanel() {
             }
         }
     }
-//
-//    private fun drawPieces() {
-//        for (y in 0 until ROW) {
-//            for (x in 0 until COL) {
-//                if (model[x][y] != null) {
-//                    boardSquares[x][y]?.showSquare(model[x][y])
-//                }
-//            }
-//        }
-//    }
+
+    private fun drawPieces() {
+        for (y in 0 until ROW) {
+            for (x in 0 until COL) {
+                val piece = board.board[x][y]
+                if (piece != null) {
+                    boardSquares[x][y]?.showPiece(piece)
+                }
+            }
+        }
+    }
 }

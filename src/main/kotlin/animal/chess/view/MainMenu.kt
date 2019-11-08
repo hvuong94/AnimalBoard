@@ -53,7 +53,7 @@ class MainMenu : JPanel() {
         removeAll()
 
         layout = BorderLayout()
-        val chessBoardPanel = ChessBoardPanel()
+        val chessBoardPanel = AnimalBoardPanel()
         add(chessBoardPanel, BorderLayout.CENTER)
 
         val toolbar = JPanel()
