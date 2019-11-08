@@ -1,5 +1,6 @@
 package animal.chess.view
 
+import animal.chess.model.AnimalPiece
 import java.awt.Color
 import java.awt.Graphics
 import javax.swing.JButton
@@ -10,17 +11,16 @@ import javax.imageio.ImageIO
 
 class BoardSquare : JButton() {
 
-    private val visible = false
+    private var shown: Boolean = false
     private var img: BufferedImage? = null
 
     init {
         border = BorderFactory.createLineBorder(Color.black, 1)
-        img = ImageIO.read(File("images/dog.png"))
+        img = ImageIO.read(File("images/elephant_1.png"))
     }
 
     override fun paintComponent(g: Graphics) {
-//        g.drawImage(img, 5, 5, width - 5, height - 5, null)
-        if (visible) {
+        if (shown) {
             g.drawImage(img, 5, 5, width - 5, height - 5, null)
         }
 
@@ -31,17 +31,15 @@ class BoardSquare : JButton() {
         }
     }
 
-//    /** displays image of chess piece if it is alive  */
-//    fun showPiece(p: ChessPiece) {
-//        if (p.isAlive()) {
-//            img = p.getImage()
-//            visible = true
-//        }
-//    }
-//
-//    /** removes image of chess piece  */
-//    fun removePiece() {
-//        img = null
-//        visible = false
-//    }
+    fun showPiece(a: AnimalPiece) {
+        if (a.alive) {
+            img = a.image
+            shown = true
+        }
+    }
+
+    fun removePiece() {
+        img = null
+        shown = false
+    }
 }

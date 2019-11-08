@@ -20,7 +20,6 @@ class ChessBoardPanel() : JPanel() {
 
     init {
         layout = GridLayout(ROW, COL)
-        background = Color.WHITE
 
         drawBoardSquares()
     }

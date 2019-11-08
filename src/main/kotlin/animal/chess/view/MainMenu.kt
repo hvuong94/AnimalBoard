@@ -5,8 +5,8 @@ import javax.swing.*
 
 class MainMenu : JPanel() {
 
-    private val team1TextBox = TextField("Team 1", 50)
-    private val team2TextBox = TextField("Team 2", 50)
+    private val player1TextBox = TextField("Player 1", 50)
+    private val player2TextBox = TextField("Player 2", 50)
 
     init {
         layout = BorderLayout()
@@ -17,26 +17,26 @@ class MainMenu : JPanel() {
         gameTitlePanel.add(gameTitle)
         add(gameTitlePanel, BorderLayout.NORTH)
 
-        val team1Text = JLabel("Team 1 Name: ")
-        val team2Text = JLabel("Team 2 Name: ")
+        val player1Text = JLabel("Player 1 Name: ")
+        val player2Text = JLabel("Player 2 Name: ")
 
 
-        val team1NamePanel = JPanel()
-        team1NamePanel.layout = BorderLayout()
-        team1NamePanel.add(team1Text, BorderLayout.WEST)
-        team1NamePanel.add(team1TextBox, BorderLayout.EAST)
+        val player1NamePanel = JPanel()
+        player1NamePanel.layout = BorderLayout()
+        player1NamePanel.add(player1Text, BorderLayout.WEST)
+        player1NamePanel.add(player1TextBox, BorderLayout.EAST)
 
-        val team2NamePanel = JPanel()
-        team2NamePanel.layout = BorderLayout()
-        team2NamePanel.add(team2Text, BorderLayout.WEST)
-        team2NamePanel.add(team2TextBox, BorderLayout.EAST)
+        val player2NamePanel = JPanel()
+        player2NamePanel.layout = BorderLayout()
+        player2NamePanel.add(player2Text, BorderLayout.WEST)
+        player2NamePanel.add(player2TextBox, BorderLayout.EAST)
 
-        val teamNamesPanel = JPanel()
-        teamNamesPanel.layout = BorderLayout()
-        teamNamesPanel.add(team1NamePanel, BorderLayout.NORTH)
-        teamNamesPanel.add(team2NamePanel, BorderLayout.SOUTH)
+        val playerNamesPanel = JPanel()
+        playerNamesPanel.layout = BorderLayout()
+        playerNamesPanel.add(player1NamePanel, BorderLayout.NORTH)
+        playerNamesPanel.add(player2NamePanel, BorderLayout.SOUTH)
 
-        add(teamNamesPanel, BorderLayout.CENTER)
+        add(playerNamesPanel, BorderLayout.CENTER)
 
         val bottomPanel = JPanel()
         bottomPanel.layout = FlowLayout()
@@ -58,7 +58,7 @@ class MainMenu : JPanel() {
 
         val toolbar = JPanel()
         toolbar.layout = FlowLayout()
-        toolbar.add(JLabel("${team1TextBox.text}: 0 ${team2TextBox.text}: 0"))
+        toolbar.add(JLabel("${player1TextBox.text}: 0 ${player2TextBox.text}: 0"))
 
         val frame = SwingUtilities.getWindowAncestor(this) as JFrame
         frame.preferredSize = Dimension(
