@@ -14,7 +14,7 @@ class BoardSquare : JButton() {
 
     override fun paintComponent(g: Graphics) {
         if (shown) {
-            g.drawImage(img, 5, 5, width - 5, height - 5, null)
+            g.drawImage(img, 2, 2, width - 2, height - 2, null)
         }
 
         if (isSelected) {
