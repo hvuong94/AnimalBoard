@@ -12,7 +12,7 @@ class AnimalBoard {
     var board = Array<Array<AnimalPiece?>>(COL) { arrayOfNulls<AnimalPiece>(ROW) }
     private val pieces = arrayOfNulls<AnimalPiece>(16)
 
-    private var playerTurn = Player.PLAYER_1
+    var playerTurn = Player.PLAYER_1
 
     init {
         for (i in 0 until pieces.size) {
@@ -93,4 +93,59 @@ class AnimalBoard {
         pieces[6]!!.x = 6
         pieces[6]!!.y = 8
     }
+
+    fun move(piece: AnimalPiece, x: Int, y: Int): Boolean {
+        return true
+    }
+
+    private fun isInRiver(x: Int, y: Int) = (((x in 1..2) || (x in 4..5)) && (y in 3..5))
+
+    private fun isTrapped(piece: AnimalPiece) =
+        (piece.player == Player.PLAYER_1 && (piece.x == 2 && piece.y == 0) || (piece.x == 3 && piece.y == 1) || (piece.x == 4 && piece.y == 0)) ||
+                (piece.player == Player.PLAYER_2 && (piece.x == 2 && piece.y == 8) || (piece.x == 3 && piece.y == 7) || (piece.x == 4 && piece.y == 8))
+
+    private fun isInOwnDen(piece: AnimalPiece, nextX: Int, nextY: Int) =
+        (piece.player == Player.PLAYER_1 && (nextX == 3 && nextY == 8)) ||
+            (piece.player == Player.PLAYER_2 && (nextX == 3 && nextY == 0))
+
+    private fun isInOpponentDen(piece: AnimalPiece, nextX: Int, nextY: Int) =
+        (piece.player == Player.PLAYER_1 && (nextX == 3 && nextY == 0)) ||
+            (piece.player == Player.PLAYER_2 && (nextX == 3 && nextY == 8))
+
+    private fun jumpOverRiver(piece: AnimalPiece, nextX: Int, nextY: Int): Boolean {
+        return if (piece.animal in listOf(Animal.LION, Animal.TIGER)) {
+            if ((piece.x == 0 || piece.x == 3 || piece.x == 6) && (piece.y in 3..5)) {
+                if ((Math.abs(nextX - piece.x) == 3 && (piece.y == nextY))) {
+                    for (i in 1..2) {
+                        val sign = (nextX - piece.x) % 2
+                        if (board[piece.x + sign * i][piece.y] != null) {
+                            return false
+                        }
+                    }
+                    return true
+                }
+            }
+            if ((piece.y == 2 || piece.y == 6) && (piece.x == 1 || piece.x == 2 || piece.x == 4 || piece.x == 5)) {
+                if (Math.abs(nextY - piece.y) == 4 && nextX == piece.x) {
+                    for (i in 1..3) {
+                        val sign = (nextY - piece.y) % 3
+                        if (board[piece.x][piece.y + sign * i] != null) {
+                            return false
+                        }
+                    }
+                    return true
+                }
+            }
+            return false
+        } else false
+    }
+
+    private fun oneStepAway(curX: Int, curY: Int, nextX: Int, nextY: Int) = Math.abs(nextX - curX) == 1 && nextY == curY || Math.abs(nextY - curY) == 1 && nextX == curX
+
+    private fun isMovable(piece: AnimalPiece, nextX: Int, nextY: Int) = when {
+            !oneStepAway(piece.x, piece.y, nextX, nextY) && !jumpOverRiver(piece, nextX, nextY) -> false
+            isInRiver(nextX, nextY) && piece.animal != Animal.MOUSE -> false
+            isInOwnDen(board[piece.x][piece.y]!!, nextX, nextY) -> false
+            else -> true
+        }
 }

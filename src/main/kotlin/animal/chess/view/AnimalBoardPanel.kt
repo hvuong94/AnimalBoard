@@ -19,8 +19,8 @@ class AnimalBoardPanel : JPanel() {
     private val COL = 7
     private val ROW = 9
 
-    private val boardSquares = Array<Array<BoardSquare?>>(COL) { arrayOfNulls<BoardSquare>(ROW) }
-    private val board = AnimalBoard()
+    val boardSquares = Array<Array<BoardSquare?>>(COL) { arrayOfNulls<BoardSquare>(ROW) }
+    val board = AnimalBoard()
 
     init {
         layout = GridLayout(ROW, COL)

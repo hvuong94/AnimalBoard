@@ -1,5 +1,6 @@
 package animal.chess.view
 
+import animal.chess.controller.GameController
 import java.awt.*
 import javax.swing.*
 
@@ -58,7 +59,8 @@ class MainMenu : JPanel() {
 
         val toolbar = JPanel()
         toolbar.layout = FlowLayout()
-        toolbar.add(JLabel("${player1TextBox.text}: 0 ${player2TextBox.text}: 0"))
+        var scoreLabel = JLabel("${player1TextBox.text}: 0 ${player2TextBox.text}: 0")
+        toolbar.add(scoreLabel)
 
         val frame = SwingUtilities.getWindowAncestor(this) as JFrame
         frame.preferredSize = Dimension(
@@ -70,5 +72,7 @@ class MainMenu : JPanel() {
 
         validate()
         repaint()
+
+        GameController(chessBoardPanel, scoreLabel)
     }
 }
