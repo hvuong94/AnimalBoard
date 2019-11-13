@@ -169,13 +169,13 @@ class AnimalBoard {
 
     private fun capture(piece: AnimalPiece, x: Int, y: Int): Boolean {
         val targetAnimal = board[x][y] ?: return false
-        if (piece.animal.ordinal < targetAnimal.animal.ordinal && piece.animal == Animal.MOUSE && !isTrapped(piece)) {
+        if (piece.animal.ordinal < targetAnimal.animal.ordinal && piece.animal != Animal.MOUSE && !isTrapped(piece)) {
             return false
         }
         if ((piece.animal == Animal.MOUSE && targetAnimal.animal !in listOf(Animal.MOUSE, Animal.ELEPHANT)) || (isInRiver(piece.x, piece.y) != isInRiver(x, y))) {
             return false
         }
-        if (targetAnimal.animal == Animal.ELEPHANT && piece.animal == Animal.MOUSE) {
+        if (piece.animal == Animal.ELEPHANT && targetAnimal.animal == Animal.MOUSE) {
             return false
         }
 

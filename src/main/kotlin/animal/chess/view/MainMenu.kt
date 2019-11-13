@@ -3,6 +3,11 @@ package animal.chess.view
 import animal.chess.controller.GameController
 import java.awt.*
 import javax.swing.*
+import javax.swing.JFrame
+import java.awt.Dimension
+import javax.swing.SwingConstants
+
+
 
 class MainMenu : JPanel() {
 
@@ -73,6 +78,19 @@ class MainMenu : JPanel() {
         validate()
         repaint()
 
-        GameController(chessBoardPanel, scoreLabel)
+        val winFrame = JFrame("Congratulations!!")
+        // add message label
+        val winMessage = JLabel()
+        winMessage.horizontalAlignment = SwingConstants.CENTER
+        winMessage.preferredSize = Dimension(250, 20)
+        winFrame.add(winMessage)
+
+        // set frame properties
+        winFrame.setLocation(400, 300)
+        winFrame.pack()
+        winFrame.defaultCloseOperation = JFrame.EXIT_ON_CLOSE
+        winFrame.isVisible = false
+
+        GameController(chessBoardPanel, scoreLabel, winFrame, winMessage, player1TextBox.text, player2TextBox.text)
     }
 }

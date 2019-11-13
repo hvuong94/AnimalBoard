@@ -7,12 +7,20 @@ import animal.chess.view.AnimalBoardPanel
 import javax.swing.JLabel
 import java.awt.event.ActionListener
 import java.awt.event.ActionEvent
+import javax.swing.JFrame
 
-
-class GameController(val animalBoardPanel: AnimalBoardPanel, val scoreLabel: JLabel) {
+class GameController(val animalBoardPanel: AnimalBoardPanel,
+                     val scoreLabel: JLabel,
+                     val winFrame: JFrame,
+                     var winMessage: JLabel,
+                     val player1Name: String,
+                     val player2Name: String) {
 
     private var selectedPiece: AnimalPiece? = null
     private var currentAction: Action = Action.SELECT
+    private var finished: Boolean = false
+    private var player1Score: Int = 0
+    private var player2Score: Int = 0
 
     init {
         initializeListeners()
@@ -23,7 +31,9 @@ class GameController(val animalBoardPanel: AnimalBoardPanel, val scoreLabel: JLa
             for (x in 0 until animalBoardPanel.boardSquares.size) {
                 animalBoardPanel.boardSquares[x][y]?.addActionListener(object : ActionListener {
                     override fun actionPerformed(e: ActionEvent) {
-                        click(e)
+                        if (!finished) {
+                            click(e)
+                        }
                     }
                 })
             }
@@ -61,12 +71,19 @@ class GameController(val animalBoardPanel: AnimalBoardPanel, val scoreLabel: JLa
                         animalBoardPanel.boardSquares[prevX][prevY]?.isSelected = false
                         animalBoardPanel.boardSquares[prevX][prevY]?.isBorderPainted = false
                         currentAction = Action.SELECT
+                        if (animalBoardPanel.board.wonPlayer != null) {
+                            finished = true
+                        }
                         nextTurn()
                     }
                 }
             }
         }
         animalBoardPanel.repaint()
+        if (finished) {
+            displayWinner()
+            updateScore()
+        }
     }
 
     private fun getClickedSquareXY(square: Any): Pair<Int, Int>? {
@@ -99,5 +116,20 @@ class GameController(val animalBoardPanel: AnimalBoardPanel, val scoreLabel: JLa
             Player.PLAYER_1 -> Player.PLAYER_2
             Player.PLAYER_2 -> Player.PLAYER_1
         }
+    }
+
+    private fun displayWinner() {
+        if (animalBoardPanel.board.wonPlayer == Player.PLAYER_1) {
+            player1Score++
+            winMessage.text = "$player1Name won!"
+        } else if (animalBoardPanel.board.wonPlayer == Player.PLAYER_2) {
+            player2Score++
+            winMessage.text = "$player2Name won!"
+        }
+        winFrame.isVisible = true
+    }
+
+    private fun updateScore() {
+        scoreLabel.text = "$player1Name: $player1Score $player2Name: $player2Score"
     }
 }
