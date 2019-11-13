@@ -12,6 +12,7 @@ class AnimalBoard {
     var board = Array<Array<AnimalPiece?>>(COL) { arrayOfNulls<AnimalPiece>(ROW) }
     private val pieces = arrayOfNulls<AnimalPiece>(16)
 
+    var wonPlayer: Player? = null
     var playerTurn = Player.PLAYER_1
 
     init {
@@ -95,6 +96,23 @@ class AnimalBoard {
     }
 
     fun move(piece: AnimalPiece, x: Int, y: Int): Boolean {
+        if (piece.x == x && piece.y == y) {
+            return false
+        }
+        if (!isMovable(piece, x, y)) {
+            return false
+        }
+        if (board[x][y] != null && !capture(piece, x, y)) {
+            return false
+        }
+        if (isInOpponentDen(piece, x, y)) {
+            wonPlayer = Player.PLAYER_1
+        }
+        if (noOpponentAnimalLeft(piece)) {
+            wonPlayer = Player.PLAYER_1
+        }
+        board[x][y] = board[piece.x][piece.y]
+        board[piece.x][piece.y] = null
         return true
     }
 
@@ -148,4 +166,30 @@ class AnimalBoard {
             isInOwnDen(board[piece.x][piece.y]!!, nextX, nextY) -> false
             else -> true
         }
+
+    private fun capture(piece: AnimalPiece, x: Int, y: Int): Boolean {
+        val targetAnimal = board[x][y] ?: return false
+        if (piece.animal.ordinal < targetAnimal.animal.ordinal && piece.animal == Animal.MOUSE && !isTrapped(piece)) {
+            return false
+        }
+        if ((piece.animal == Animal.MOUSE && targetAnimal.animal !in listOf(Animal.MOUSE, Animal.ELEPHANT)) || (isInRiver(piece.x, piece.y) != isInRiver(x, y))) {
+            return false
+        }
+        if (targetAnimal.animal == Animal.ELEPHANT && piece.animal == Animal.MOUSE) {
+            return false
+        }
+
+        targetAnimal.captured()
+        return true
+    }
+
+    private fun noOpponentAnimalLeft(piece: AnimalPiece): Boolean {
+        for (i in 0 until pieces.size) {
+            if (piece.player != pieces[i]?.player && pieces[i]?.alive == true) {
+                return false
+            }
+            if (i == pieces.size - 1) return true
+        }
+        return false
+    }
 }
