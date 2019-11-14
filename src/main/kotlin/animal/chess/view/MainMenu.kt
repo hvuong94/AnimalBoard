@@ -84,11 +84,9 @@ class MainMenu : JPanel() {
         winMessage.horizontalAlignment = SwingConstants.CENTER
         winMessage.preferredSize = Dimension(250, 20)
         winFrame.add(winMessage)
-
-        // set frame properties
         winFrame.setLocation(400, 300)
         winFrame.pack()
-        winFrame.defaultCloseOperation = JFrame.EXIT_ON_CLOSE
+        winFrame.defaultCloseOperation = JFrame.HIDE_ON_CLOSE
         winFrame.isVisible = false
 
         GameController(chessBoardPanel, scoreLabel, winFrame, winMessage, player1TextBox.text, player2TextBox.text)

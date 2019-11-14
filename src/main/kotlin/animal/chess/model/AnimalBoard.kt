@@ -106,10 +106,10 @@ class AnimalBoard {
             return false
         }
         if (isInOpponentDen(piece, x, y)) {
-            wonPlayer = Player.PLAYER_1
+            wonPlayer = playerTurn
         }
         if (noOpponentAnimalLeft(piece)) {
-            wonPlayer = Player.PLAYER_1
+            wonPlayer = playerTurn
         }
         board[x][y] = board[piece.x][piece.y]
         board[piece.x][piece.y] = null
