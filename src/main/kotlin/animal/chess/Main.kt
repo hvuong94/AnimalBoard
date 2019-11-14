@@ -11,7 +11,7 @@ class Main : Runnable {
 
         // set up location and size
         frame.setLocation(300, 100)
-        frame.isResizable = true
+        frame.isResizable = false
 
         // add GUI
         val mainMenu = MainMenu()

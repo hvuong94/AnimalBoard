@@ -29,13 +29,11 @@ class GameController(val animalBoardPanel: AnimalBoardPanel,
     private fun initializeListeners() {
         for (y in 0 until animalBoardPanel.boardSquares[0].size) {
             for (x in 0 until animalBoardPanel.boardSquares.size) {
-                animalBoardPanel.boardSquares[x][y]?.addActionListener(object : ActionListener {
-                    override fun actionPerformed(e: ActionEvent) {
-                        if (!finished) {
-                            click(e)
-                        }
+                animalBoardPanel.boardSquares[x][y]?.addActionListener { e ->
+                    if (!finished) {
+                        click(e)
                     }
-                })
+                }
             }
         }
     }

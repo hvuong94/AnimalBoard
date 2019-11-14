@@ -6,6 +6,16 @@ import javax.swing.*
 import javax.swing.JFrame
 import java.awt.Dimension
 import javax.swing.SwingConstants
+import jdk.nashorn.internal.codegen.ObjectClassGenerator.pack
+import java.awt.BorderLayout
+import java.awt.event.ActionListener
+import com.sun.java.accessibility.util.AWTEventMonitor.addActionListener
+import java.awt.event.ActionEvent
+import javax.swing.JButton
+import javax.swing.JPanel
+import javax.swing.ImageIcon
+
+
 
 
 
@@ -50,6 +60,11 @@ class MainMenu : JPanel() {
         startButton.addActionListener {
             startGame()
         }
+        val rulesButton = JButton("Rules")
+        rulesButton.addActionListener {
+            showRules()
+        }
+        bottomPanel.add(rulesButton)
         bottomPanel.add(startButton)
 
         add(bottomPanel, BorderLayout.SOUTH)
@@ -90,5 +105,26 @@ class MainMenu : JPanel() {
         winFrame.isVisible = false
 
         GameController(chessBoardPanel, scoreLabel, winFrame, winMessage, player1TextBox.text, player2TextBox.text)
+    }
+
+    private fun showRules() {
+        val rules = JFrame("Rules")
+        rules.layout = BorderLayout()
+        rules.setLocation(400, 100)
+        rules.isResizable = false
+        val img = ImageIcon("images/rules.png")
+        val instructionLabel = JLabel(img)
+        instructionLabel.preferredSize = Dimension(954, 1226)
+        rules.add(instructionLabel, BorderLayout.CENTER)
+        // add button to close instructions frame
+        val options = JPanel()
+        val closeInstructions = JButton("Okay")
+        closeInstructions.addActionListener { rules.isVisible = false }
+        options.add(closeInstructions)
+        rules.add(options, BorderLayout.SOUTH)
+        // Set instructions frame invisible by default
+        rules.pack()
+        rules.defaultCloseOperation = JFrame.HIDE_ON_CLOSE
+        rules.isVisible = true
     }
 }
