@@ -29,7 +29,11 @@ class AnimalBoard {
     }
 
     fun reset() {
-        board = Array<Array<AnimalPiece?>>(COL) { arrayOfNulls<AnimalPiece>(ROW) }
+        for (y in board[0].indices) {
+            for (element in board) {
+                element[y] = null
+            }
+        }
         board[0][0] = pieces[14]
         pieces[14]!!.x = 0
         pieces[14]!!.y = 0
@@ -93,6 +97,10 @@ class AnimalBoard {
         board[6][8] = pieces[6]
         pieces[6]!!.x = 6
         pieces[6]!!.y = 8
+
+        for (x in pieces.indices) {
+            pieces[x]?.alive = true
+        }
     }
 
     fun move(piece: AnimalPiece, x: Int, y: Int): Boolean {

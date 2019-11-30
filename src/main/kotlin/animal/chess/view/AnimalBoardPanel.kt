@@ -1,12 +1,13 @@
 package animal.chess.view
 
 import animal.chess.model.AnimalBoard
-import java.awt.*
-import javax.swing.JPanel
+import java.awt.Dimension
+import java.awt.Graphics
+import java.awt.GridLayout
 import java.awt.image.BufferedImage
 import java.io.File
 import javax.imageio.ImageIO
-import javax.swing.JLabel
+import javax.swing.JPanel
 
 class AnimalBoardPanel : JPanel() {
     private val MIN_HEIGHT = 648

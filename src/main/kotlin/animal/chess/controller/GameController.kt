@@ -4,12 +4,11 @@ import animal.chess.enum.Action
 import animal.chess.enum.Player
 import animal.chess.model.AnimalPiece
 import animal.chess.view.AnimalBoardPanel
-import javax.swing.JLabel
-import java.awt.event.ActionListener
 import java.awt.event.ActionEvent
 import javax.swing.JFrame
+import javax.swing.JLabel
 
-class GameController(val animalBoardPanel: AnimalBoardPanel,
+class GameController(var animalBoardPanel: AnimalBoardPanel,
                      val scoreLabel: JLabel,
                      val winFrame: JFrame,
                      var winMessage: JLabel,
@@ -19,8 +18,8 @@ class GameController(val animalBoardPanel: AnimalBoardPanel,
     private var selectedPiece: AnimalPiece? = null
     private var currentAction: Action = Action.SELECT
     private var finished: Boolean = false
-    private var player1Score: Int = 0
-    private var player2Score: Int = 0
+    var player1Score: Int = 0
+    var player2Score: Int = 0
 
     init {
         initializeListeners()
@@ -129,5 +128,23 @@ class GameController(val animalBoardPanel: AnimalBoardPanel,
 
     private fun updateScore() {
         scoreLabel.text = "$player1Name: $player1Score $player2Name: $player2Score"
+    }
+
+    fun resetGame() {
+        animalBoardPanel.board.wonPlayer = null
+        animalBoardPanel.board.playerTurn = Player.PLAYER_1
+        currentAction = Action.SELECT
+        unselectAllSquares()
+        winFrame.isVisible = false
+        animalBoardPanel.board.reset()
+        for (y in 0 until animalBoardPanel.boardSquares[0].size) {
+            for (x in 0 until animalBoardPanel.boardSquares.size) {
+                animalBoardPanel.boardSquares[x][y]?.removePiece()
+            }
+        }
+        initializeListeners()
+        selectedPiece = null
+        finished = false
+        animalBoardPanel.repaint()
     }
 }

@@ -1,19 +1,18 @@
 package animal.chess.view
 
 import animal.chess.controller.GameController
-import java.awt.*
-import javax.swing.*
-import javax.swing.JFrame
-import java.awt.Dimension
-import javax.swing.SwingConstants
-import jdk.nashorn.internal.codegen.ObjectClassGenerator.pack
 import java.awt.BorderLayout
-import java.awt.event.ActionListener
-import com.sun.java.accessibility.util.AWTEventMonitor.addActionListener
-import java.awt.event.ActionEvent
-import javax.swing.JButton
-import javax.swing.JPanel
+import java.awt.Dimension
+import java.awt.FlowLayout
+import java.awt.TextField
 import javax.swing.ImageIcon
+import javax.swing.JButton
+import javax.swing.JFrame
+import javax.swing.JLabel
+import javax.swing.JPanel
+import javax.swing.JScrollPane
+import javax.swing.SwingConstants
+import javax.swing.SwingUtilities
 
 
 
@@ -79,7 +78,9 @@ class MainMenu : JPanel() {
 
         val toolbar = JPanel()
         toolbar.layout = FlowLayout()
+        val restartButton = JButton("Restart")
         var scoreLabel = JLabel("${player1TextBox.text}: 0 ${player2TextBox.text}: 0")
+        toolbar.add(restartButton)
         toolbar.add(scoreLabel)
 
         val frame = SwingUtilities.getWindowAncestor(this) as JFrame
@@ -94,28 +95,38 @@ class MainMenu : JPanel() {
         repaint()
 
         val winFrame = JFrame("Congratulations!!")
-        // add message label
+        winFrame.layout = BorderLayout()
+        val resetButton = JButton("Okay")
         val winMessage = JLabel()
         winMessage.horizontalAlignment = SwingConstants.CENTER
         winMessage.preferredSize = Dimension(250, 20)
-        winFrame.add(winMessage)
+        winFrame.add(winMessage, BorderLayout.CENTER)
+        winFrame.add(resetButton, BorderLayout.SOUTH)
         winFrame.setLocation(400, 300)
         winFrame.pack()
         winFrame.defaultCloseOperation = JFrame.HIDE_ON_CLOSE
         winFrame.isVisible = false
 
-        GameController(chessBoardPanel, scoreLabel, winFrame, winMessage, player1TextBox.text, player2TextBox.text)
+        val gameController = GameController(chessBoardPanel, scoreLabel, winFrame, winMessage, player1TextBox.text, player2TextBox.text)
+        resetButton.addActionListener { gameController.resetGame() }
+        restartButton.addActionListener {
+            scoreLabel.text = "${player1TextBox.text}: 0 ${player2TextBox.text}: 0"
+            gameController.player1Score = 0
+            gameController.player2Score = 0
+            gameController.resetGame()
+        }
     }
 
     private fun showRules() {
         val rules = JFrame("Rules")
         rules.layout = BorderLayout()
         rules.setLocation(400, 100)
-        rules.isResizable = false
+        rules.isResizable = true
         val img = ImageIcon("images/rules.png")
         val instructionLabel = JLabel(img)
         instructionLabel.preferredSize = Dimension(954, 1226)
-        rules.add(instructionLabel, BorderLayout.CENTER)
+        val scrollablePanel = JScrollPane(instructionLabel)
+        rules.add(scrollablePanel, BorderLayout.CENTER)
         // add button to close instructions frame
         val options = JPanel()
         val closeInstructions = JButton("Okay")
