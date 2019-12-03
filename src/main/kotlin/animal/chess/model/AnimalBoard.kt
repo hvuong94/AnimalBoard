@@ -4,6 +4,7 @@ import animal.chess.enum.Animal
 import animal.chess.enum.Player
 import java.io.File
 import javax.imageio.ImageIO
+import kotlin.math.abs
 
 class AnimalBoard {
 
@@ -166,7 +167,7 @@ class AnimalBoard {
         } else false
     }
 
-    private fun oneStepAway(curX: Int, curY: Int, nextX: Int, nextY: Int) = Math.abs(nextX - curX) == 1 && nextY == curY || Math.abs(nextY - curY) == 1 && nextX == curX
+    private fun oneStepAway(curX: Int, curY: Int, nextX: Int, nextY: Int) = Math.abs(nextX - curX) == 1 && nextY == curY || abs(nextY - curY) == 1 && nextX == curX
 
     private fun isMovable(piece: AnimalPiece, nextX: Int, nextY: Int) = when {
             !oneStepAway(piece.x, piece.y, nextX, nextY) && !jumpOverRiver(piece, nextX, nextY) -> false
@@ -177,7 +178,7 @@ class AnimalBoard {
 
     private fun capture(piece: AnimalPiece, x: Int, y: Int): Boolean {
         val targetAnimal = board[x][y] ?: return false
-        if (piece.animal.ordinal < targetAnimal.animal.ordinal && piece.animal != Animal.MOUSE && !isTrapped(piece)) {
+        if (piece.animal.ordinal < targetAnimal.animal.ordinal && piece.animal != Animal.MOUSE && !isTrapped(targetAnimal)) {
             return false
         }
         if ((piece.animal == Animal.MOUSE && targetAnimal.animal !in listOf(Animal.MOUSE, Animal.ELEPHANT)) || (isInRiver(piece.x, piece.y) != isInRiver(x, y))) {
