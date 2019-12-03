@@ -1,7 +1,9 @@
-package animal.chess.model
+package animal.board.model
 
-import animal.chess.enum.Animal
-import animal.chess.enum.Player
+import animal.board.enum.Animal
+import animal.board.enum.Player
+import javafx.scene.media.Media
+import javafx.scene.media.MediaPlayer
 import java.io.File
 import javax.imageio.ImageIO
 import kotlin.math.abs
@@ -188,6 +190,10 @@ class AnimalBoard {
             return false
         }
 
+        val captureSound = "sounds/capture.mp3"
+        val sound = Media(File(captureSound).toURI().toString())
+        val mediaPlayer = MediaPlayer(sound)
+        mediaPlayer.play()
         targetAnimal.captured()
         return true
     }

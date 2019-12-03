@@ -1,9 +1,9 @@
-package animal.chess.controller
+package animal.board.controller
 
-import animal.chess.enum.Action
-import animal.chess.enum.Player
-import animal.chess.model.AnimalPiece
-import animal.chess.view.AnimalBoardPanel
+import animal.board.enum.Action
+import animal.board.enum.Player
+import animal.board.model.AnimalPiece
+import animal.board.view.AnimalBoardPanel
 import java.awt.event.ActionEvent
 import javax.swing.JFrame
 import javax.swing.JLabel

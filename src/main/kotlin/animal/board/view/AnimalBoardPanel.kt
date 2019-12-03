@@ -1,6 +1,6 @@
-package animal.chess.view
+package animal.board.view
 
-import animal.chess.model.AnimalBoard
+import animal.board.model.AnimalBoard
 import java.awt.Dimension
 import java.awt.Graphics
 import java.awt.GridLayout

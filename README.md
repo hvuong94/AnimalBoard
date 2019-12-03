@@ -1,4 +1,4 @@
-# AnimalChess
+# AnimalBoard
 
 ## Pieces
 Each player has eight game pieces representing different animals, each with a different rank, and in their own colour (blue versus red). The animal ranking, from strongest to weakest, is:

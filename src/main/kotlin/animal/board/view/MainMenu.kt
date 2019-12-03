@@ -1,6 +1,6 @@
-package animal.chess.view
+package animal.board.view
 
-import animal.chess.controller.GameController
+import animal.board.controller.GameController
 import java.awt.BorderLayout
 import java.awt.Dimension
 import java.awt.FlowLayout
@@ -26,7 +26,7 @@ class MainMenu : JPanel() {
     init {
         layout = BorderLayout()
 
-        val gameTitle = JLabel("Animal Chess")
+        val gameTitle = JLabel("Animal Board")
         val gameTitlePanel = JPanel()
         gameTitlePanel.layout = FlowLayout()
         gameTitlePanel.add(gameTitle)

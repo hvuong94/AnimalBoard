@@ -1,13 +1,13 @@
-package animal.chess
+package animal.board
 
-import animal.chess.view.MainMenu
-import javax.swing.SwingUtilities
+import animal.board.view.MainMenu
 import javax.swing.JFrame
+import javax.swing.SwingUtilities
 
 class Main : Runnable {
     override fun run() {
         // initialize frame and set location
-        val frame = JFrame("Animal Chess")
+        val frame = JFrame("Animal Board")
 
         // set up location and size
         frame.setLocation(300, 100)

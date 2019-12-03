@@ -1,3 +1,3 @@
-package animal.chess.model
+package animal.board.model
 
 data class Player(val name: String, val player: Player)

@@ -1,7 +1,7 @@
-package animal.chess.model
+package animal.board.model
 
-import animal.chess.enum.Animal
-import animal.chess.enum.Player
+import animal.board.enum.Animal
+import animal.board.enum.Player
 import java.awt.image.BufferedImage
 
 class AnimalPiece(val animal: Animal, val image: BufferedImage, val player: Player) {

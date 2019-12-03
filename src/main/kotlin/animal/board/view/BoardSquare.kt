@@ -1,6 +1,6 @@
-package animal.chess.view
+package animal.board.view
 
-import animal.chess.model.AnimalPiece
+import animal.board.model.AnimalPiece
 import java.awt.Color
 import java.awt.Graphics
 import javax.swing.JButton

@@ -1,4 +1,4 @@
-package animal.chess.enum
+package animal.board.enum
 
 enum class Player {
     PLAYER_1,
