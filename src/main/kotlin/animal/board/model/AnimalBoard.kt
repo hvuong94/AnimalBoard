@@ -2,11 +2,12 @@ package animal.board.model
 
 import animal.board.enum.Animal
 import animal.board.enum.Player
-import javafx.scene.media.Media
-import javafx.scene.media.MediaPlayer
 import java.io.File
 import javax.imageio.ImageIO
+import javax.sound.sampled.AudioInputStream
+import javax.sound.sampled.AudioSystem
 import kotlin.math.abs
+
 
 class AnimalBoard {
 
@@ -14,6 +15,7 @@ class AnimalBoard {
     private val ROW = 9
     var board = Array<Array<AnimalPiece?>>(COL) { arrayOfNulls<AnimalPiece>(ROW) }
     private val pieces = arrayOfNulls<AnimalPiece>(16)
+    private val captureSound = "sounds/capture.wav"
 
     var wonPlayer: Player? = null
     var playerTurn = Player.PLAYER_1
@@ -190,10 +192,10 @@ class AnimalBoard {
             return false
         }
 
-        val captureSound = "sounds/capture.mp3"
-        val sound = Media(File(captureSound).toURI().toString())
-        val mediaPlayer = MediaPlayer(sound)
-        mediaPlayer.play()
+        val audioIn: AudioInputStream = AudioSystem.getAudioInputStream(File(captureSound))
+        val clip = AudioSystem.getClip()
+        clip.open(audioIn)
+        clip.start()
         targetAnimal.captured()
         return true
     }
